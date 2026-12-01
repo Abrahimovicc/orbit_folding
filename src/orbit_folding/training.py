@@ -354,7 +354,8 @@ def _train(config, data_root, output, device, epochs, batch_size, max_steps,
             elif "token_count" in report:
                 report["token_exact"] = report["token_correct"] / max(report["token_count"], 1)
                 report["loss"] = report["loss_sum"] / max(report["loss_count"], 1)
-            report.update(epoch=epoch, step=step, lr=optimizer.param_groups[0]["lr"])
+            # DDP has already all-reduced gradients, so this pre-clip norm is global.
+            report.update(epoch=epoch, step=step, lr=optimizer.param_groups[0]["lr"], grad_norm=gradient_norm)
             if rank == 0:
                 with (output / "metrics.jsonl").open("a", encoding="utf-8") as stream:
                     stream.write(json.dumps(report) + "\n")

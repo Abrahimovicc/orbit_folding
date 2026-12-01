@@ -5,7 +5,6 @@
 """Regression cases for run safety, source identity, normals and AMP accounting."""
 
 import json
-from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np

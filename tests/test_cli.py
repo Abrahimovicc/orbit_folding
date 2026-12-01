@@ -27,6 +27,7 @@ def _metrics(output):
     assert rows
     for row in rows:
         assert all(math.isfinite(value) for value in row.values() if isinstance(value, (int, float)))
+        assert row["grad_norm"] >= 0
     return rows
 
 

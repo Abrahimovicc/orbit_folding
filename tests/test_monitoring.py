@@ -147,6 +147,7 @@ def test_alignment_uses_paper_palette_and_is_nonblank_and_moving(geometry_root, 
     assert result["renderer"] == "software"
     image = Image.open(result["gif"])
     first = np.asarray(image.convert("RGB")).copy()
+    assert first[2, 2].tolist() == [255, 255, 255]
     image.seek(1)
     second = np.asarray(image.convert("RGB"))
     assert np.mean(np.abs(first.astype(float) - second)) > 0.5

@@ -199,8 +199,10 @@ replacement for training the tokenizer or the initial prior from scratch.
   fraction. Correct/count terms are pooled across ranks before division.
 - Categorical prior: hidden-index CE and exact-token accuracy, with counts
   pooled across ranks. There are no bit metrics or relaxed VQ states.
-- `metrics.jsonl`: every logged objective component, schedule and learning
-  rate. With gradient accumulation, diagnostics describe the final
+- `metrics.jsonl`: every logged objective component, schedule, learning
+  rate and `grad_norm`, the total gradient norm before clipping (after AMP
+  unscaling; global under DDP). A sustained rise toward
+  `Trainer.gradient_clip_val` flags an unstable run. With gradient accumulation, diagnostics describe the final
   microbatch of each optimizer update, not an accumulation-window average.
 - `skipped_updates.jsonl`: mixed-precision overflow events. A skipped update
   consumes its data batch but does not advance the optimizer-step counter,

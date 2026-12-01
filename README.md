@@ -173,7 +173,28 @@ sudo apt-get install -y --no-install-recommends libegl1 libgl1
 
 ## Quick Start
 
-Four [licensed real models](data/attribution.md) are included. Run from this directory:
+**Fold a rotated shape, no trained weights needed.** The representative rule is
+purely geometric, so it works right after installation. Run from this directory:
+
+```python
+import numpy as np, open3d as o3d, torch
+from orbit_folding import random_rotations, representative_frame
+
+mesh = o3d.io.read_triangle_mesh("data/samples/raw/fox.ply")
+points = torch.from_numpy(np.asarray(mesh.sample_points_uniformly(8192).points))
+points = points - points.mean(dim=0)          # object-centred (N, 3) observation
+
+rotated = points @ random_rotations(1, device="cpu", dtype=points.dtype)[0].T
+a = points @ representative_frame(points)     # fold the original
+b = rotated @ representative_frame(rotated)   # fold an arbitrarily rotated copy
+print(f"max difference: {(a - b).abs().max():.1e}")  # numerical precision, ~1e-13
+```
+
+Near-symmetric shapes can switch frames; see the
+[frame contract](docs/METHOD.md#observations-and-frames).
+
+**Train on the bundled samples.** Four [licensed real models](data/attribution.md)
+are included:
 
 ```bash
 orbit verify-data
@@ -299,12 +320,13 @@ see the [benchmark recipes](docs/BENCHMARKS.md#train-to-metrics).
 
 ### Rotating Point Clouds
 
-Reproduce the high-resolution point-cloud animation:
+Reproduce the README animation (seeded; increase `--width`, `--height`
+and `--frames` for a higher-resolution version):
 
 ```bash
 EGL_PLATFORM=surfaceless orbit visualize --data data --sample-id fox \
   --output outputs/fox.gif --renderer open3d --points 8192 \
-  --width 1920 --height 640 --supersample 3 --frames 96 --fps 16
+  --width 1280 --height 427 --supersample 3 --frames 72 --fps 12
 ```
 
 Use `--renderer software` when EGL is unavailable.
@@ -316,6 +338,7 @@ Independent scripts are in [tools/](tools/); tests are in [tests/](tests/):
 ```bash
 pytest -q -m "not distributed"
 pytest -q -m distributed  # two CPU processes
+ruff check src tools applications tests  # lint, as in CI
 ```
 
 ## Reproduce the Paper
@@ -391,5 +414,4 @@ owners' rights; see [third-party notices](THIRD_PARTY_NOTICES.md).
 The four example models are derived from the
 [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets).
 
-**Contact.** Please open a [GitHub issue](https://github.com/Abrahimovicc/orbit_folding/issues)
-or write to Xiang Chen (xiang.chen@uni-leipzig.de).
+**Contact.** Please open a [GitHub issue](https://github.com/Abrahimovicc/orbit_folding/issues).

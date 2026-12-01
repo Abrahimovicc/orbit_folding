@@ -201,6 +201,11 @@ def render_alignment(data_root, output, sample_id=None, frames=48, points=8192, 
     while True:
         buffer = BytesIO()
         palette_frames = [image.quantize(palette=palette, dither=Image.Dither.NONE) for image in selected]
+        # Keep the white canvas exactly white; palette lookup can map it to a near-white entry.
+        entries, white = palette_frames[0].getpalette(), palette_frames[0].getpixel((0, 0))
+        entries[3 * white:3 * white + 3] = [255, 255, 255]
+        for frame in palette_frames:
+            frame.putpalette(entries)
         palette_frames[0].save(buffer, format="GIF", save_all=True, append_images=palette_frames[1:],
                                duration=duration, loop=0, optimize=True, disposal=2)
         encoded = buffer.getvalue()

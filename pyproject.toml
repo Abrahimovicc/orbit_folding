@@ -32,22 +32,23 @@ classifiers = [
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
   "Topic :: Multimedia :: Graphics :: 3D Modeling",
 ]
+# Compiled-dependency minimums are their first NumPy 2-compatible releases.
 dependencies = [
   "torch>=2.4,<3",
-  "numpy>=1.24,<2",
+  "numpy>=1.24,<3",
   "PyYAML>=6,<7",
   "vector-quantize-pytorch==1.25.2",
   "einops>=0.8,<0.9",
-  "open3d>=0.18,<0.20",
-  "scipy>=1.10,<2",
-  "scikit-image>=0.22,<0.26",
-  "matplotlib>=3.7,<4",
+  "open3d>=0.19,<0.20",
+  "scipy>=1.13,<2",
+  "scikit-image>=0.24,<0.26",
+  "matplotlib>=3.9,<4",
   "Pillow>=10,<12",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<9", "build>=1,<2"]
-benchmark = ["h5py>=3.10,<4"]
+dev = ["pytest>=8,<9", "build>=1,<2", "ruff>=0.17.6,<0.18"]
+benchmark = ["h5py>=3.11,<4"]
 
 [project.urls]
 Homepage = "https://github.com/Abrahimovicc/orbit_folding"
@@ -66,3 +67,16 @@ where = ["src"]
 testpaths = ["tests"]
 addopts = "-ra"
 markers = ["distributed: two-process CPU distributed-training integration", "integration: command-line integration"]
+
+[tool.ruff]
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E9", "F", "B"]
+# zip(strict=...) is not adopted project-wide.
+ignore = ["B905"]
+
+[tool.ruff.lint.per-file-ignores]
+# Closures are called within the same loop iteration that defines them.
+"src/orbit_folding/weights.py" = ["B023"]
+"tests/conftest.py" = ["B023"]
