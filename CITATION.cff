@@ -3,11 +3,25 @@
 # Contact: Xiang Chen <xiang.chen@uni-leipzig.de>
 # SPDX-License-Identifier: MIT
 cff-version: 1.2.0
-message: "Please cite our BMVC 2026 paper when using this software."
+message: "If you use this software, please cite our BMVC 2026 paper (DOI 10.5244/C.40.99)."
 type: software
 title: "Geometric Orbit Representatives for Unaligned 3D Tokenization"
 version: 0.1.0
 license: MIT
+repository-code: "https://github.com/Abrahimovicc/orbit_folding"
+url: "https://bmvc2026.bmva.org/proceedings/papers/paper_00418/"
+abstract: >-
+  Orbit-Folding selects a stable geometric representative of an arbitrarily
+  SO(3)-rotated 3D observation, learns a local tri-plane LFQ tokenizer and
+  representative-frame SDF decoder, and completes masked LFQ bit fields with a
+  bit-field prior.
+keywords:
+  - 3D tokenization
+  - rotation
+  - SO(3)
+  - lookup-free quantization
+  - signed distance function
+  - shape completion
 authors:
   - family-names: Chen
     given-names: Xiang
@@ -29,6 +43,16 @@ preferred-citation:
       given-names: Jianhan
     - family-names: Binder
       given-names: Alexander
+  collection-title: "Proceedings of the British Machine Vision Conference 2026"
+  collection-type: proceedings
+  publisher:
+    name: "British Machine Vision Association"
   conference:
-    name: "British Machine Vision Conference"
+    name: "The 37th British Machine Vision Conference (BMVC 2026)"
+    city: Lancaster
+    country: GB
+    date-start: 2026-11-23
+    date-end: 2026-11-26
+  doi: "10.5244/C.40.99"
+  url: "https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/00418.pdf"
   year: 2026

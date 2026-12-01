@@ -17,6 +17,9 @@ from .token_cache import tokenizer_hash
 
 
 WEIGHTS_FORMAT = "orbit_folding.pretrained.v1"
+PAPER_DOI = "10.5244/C.40.99"
+PAPER_PDF = "https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/00418.pdf"
+CODE_URL = "https://github.com/Abrahimovicc/orbit_folding"
 
 
 def _inside(root, relative):
@@ -130,6 +133,7 @@ def prepare_hf_release(sources, output, *, trusted=False):
     shutil.copytree(project / "licenses", root / "licenses")
     lines = ["---", "license: mit", "library_name: pytorch", "tags:", "  - 3d", "  - tokenization", "---", "",
         "# Geometric Orbit Representatives for Unaligned 3D Tokenization", "",
+        f"BMVC 2026 · [Paper]({PAPER_PDF}) · [DOI {PAPER_DOI}](https://doi.org/{PAPER_DOI}) · [Code]({CODE_URL})", "",
         "Chair of Multimodal Machine Learning, ScaDS.AI Dresden/Leipzig.",
         "Contact: Xiang Chen <xiang.chen@uni-leipzig.de>.", "",
         "Matched reconstructive tokenizers and masked bit-field priors. Frame selection is geometric, not semantic pose prediction.", "",
@@ -146,7 +150,9 @@ def prepare_hf_release(sources, output, *, trusted=False):
         "## Citation", "", "```bibtex", "@inproceedings{chen2026geometric,",
         "  title={Geometric Orbit Representatives for Unaligned 3D Tokenization},",
         "  author={Chen, Xiang and Mei, Jianhan and Binder, Alexander},",
-        "  booktitle={Proceedings of the British Machine Vision Conference (BMVC)},", "  year={2026}", "}", "```", ""]
-    (root / "README.md").write_text("\n".join(lines))
+        "  booktitle={Proceedings of the British Machine Vision Conference (BMVC)},",
+        "  publisher={British Machine Vision Association},", "  year={2026},",
+        f"  doi={{{PAPER_DOI}}},", f"  url={{{PAPER_PDF}}}", "}", "```", ""]
+    (root / "README.md").write_text("\n".join(lines), encoding="utf-8")
     verify_weights(root)
     return manifest

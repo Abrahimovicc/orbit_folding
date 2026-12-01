@@ -38,6 +38,8 @@ def test_prepare_binds_verified_pairs_without_exporting_private_paths(source_pai
     manifest = prepare_hf_release(source_pair, output)
     assert manifest["published"] is False
     assert verify_weights(output) == manifest
+    card = (output / "README.md").read_text(encoding="utf-8")
+    assert "https://doi.org/10.5244/C.40.99" in card and "doi={10.5244/C.40.99}" in card
     prior = load_checkpoint(output / "reference/prior.pt")
     assert prior["extra"]["tokenizer_hash"] == manifest["pairs"][0]["tokenizer_hash"]
     assert "token_path" not in prior["config"]

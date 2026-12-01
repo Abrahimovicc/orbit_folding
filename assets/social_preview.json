@@ -1,0 +1,17 @@
+{
+  "project": "Geometric Orbit Representatives for Unaligned 3D Tokenization",
+  "institution": "Chair of Multimodal Machine Learning, ScaDS.AI Dresden/Leipzig",
+  "contact": "Xiang Chen <xiang.chen@uni-leipzig.de>",
+  "asset": "social_preview.png",
+  "purpose": "GitHub repository social-preview card (Settings > General > Social preview); 1280x640.",
+  "source": "BMVC_2026_Presentation/sources/build_social_preview.py in the authors' paper repository",
+  "inputs": [
+    "assets/pipeline.png",
+    "Barlow and Open Sans poster fonts"
+  ],
+  "numbers": {
+    "effective_support": "Paper: LFQ 96.2% versus standard VQ 4.5% (matched K=8192, full ShapeNet test split).",
+    "bit_accuracy": "Paper: 97.23% at 50% spatial masking on the primary completion split."
+  },
+  "paper_doi": "10.5244/C.40.99"
+}

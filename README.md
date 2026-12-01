@@ -2,48 +2,95 @@
 <!-- Chair of Multimodal Machine Learning, ScaDS.AI Dresden/Leipzig -->
 <!-- Contact: Xiang Chen <xiang.chen@uni-leipzig.de> | SPDX-License-Identifier: MIT -->
 
-# Geometric Orbit Representatives for Unaligned 3D Tokenization
+<div align="center">
+
+# Geometric Orbit Representatives<br>for Unaligned 3D Tokenization
+
+**[BMVC 2026](https://bmvc2026.bmva.org/)** &nbsp;·&nbsp; The 37th British Machine Vision Conference &nbsp;·&nbsp; Lancaster, UK
+
+**Xiang Chen**<sup>1</sup> &nbsp;&nbsp; **Jianhan Mei**<sup>2</sup> &nbsp;&nbsp; **Alexander Binder**<sup>1,3,4</sup>
+
+<sup>1</sup>DSC ScaDS.AI Leipzig, Leipzig University, Germany &nbsp;&nbsp;
+<sup>2</sup>Nanyang Technological University, Singapore<br>
+<sup>3</sup>ICGI, Oslo, Norway &nbsp;&nbsp;
+<sup>4</sup>ICT Cluster, Singapore Institute of Technology, Singapore
+
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF-B5121B?style=for-the-badge&logo=openaccess&logoColor=white)](https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/00418.pdf)
+[![BMVC 2026 Proceedings](https://img.shields.io/badge/BMVC_2026-Proceedings-004A6E?style=for-the-badge&logo=bookstack&logoColor=white)](https://bmvc2026.bmva.org/proceedings/papers/paper_00418/)
+[![Supplementary](https://img.shields.io/badge/Supplementary-ZIP-009299?style=for-the-badge&logo=files&logoColor=white)](https://www.bmva-archive.org.uk/bmvc/2026/assets/supplemental/00418.zip)
+[![DOI 10.5244/C.40.99](https://img.shields.io/badge/DOI-10.5244%2FC.40.99-5C6773?style=for-the-badge&logo=doi&logoColor=white)](https://doi.org/10.5244/C.40.99)
+
+[![Cite: BibTeX](https://img.shields.io/badge/Cite-BibTeX-D24D45?style=flat-square&logo=googlescholar&logoColor=white)](#citation)
+[![CPU Tests](https://github.com/Abrahimovicc/orbit_folding/actions/workflows/ci.yml/badge.svg)](https://github.com/Abrahimovicc/orbit_folding/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2EA44F?style=flat-square)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
+[![PyTorch 2.4+](https://img.shields.io/badge/PyTorch-2.4%2B-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org/get-started/locally/)
+
+</div>
 
 <p align="center">
-  <!-- Replace the PDF status with its official link once the paper is available. -->
-  <strong>Paper PDF:</strong> Coming soon &nbsp;&middot;&nbsp; <a href="#citation">BibTeX</a>
-</p>
-
-<p align="center">
-  <a href="https://scads.ai/"><img src="assets/logos/scads-ai.png" height="42" alt="ScaDS.AI Dresden/Leipzig"></a>&nbsp;&nbsp;
+  <a href="https://scads.ai/"><img src="assets/logos/scads-ai.png" height="40" alt="ScaDS.AI Dresden/Leipzig"></a>&nbsp;&nbsp;
   <a href="https://www.uni-leipzig.de/en/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/logos/leipzig-university-dark.png">
-      <img src="assets/logos/leipzig-university.png" height="42" alt="Leipzig University">
+      <img src="assets/logos/leipzig-university.png" height="40" alt="Leipzig University">
     </picture>
   </a>&nbsp;&nbsp;
-  <a href="https://www.ntu.edu.sg/"><img src="assets/logos/ntu.png" height="42" alt="Nanyang Technological University"></a>&nbsp;&nbsp;
-  <a href="https://icgi.no/"><img src="assets/logos/icgi.png" height="42" alt="Institute for Cancer Genetics and Informatics"></a>&nbsp;&nbsp;
-  <a href="https://www.singaporetech.edu.sg/"><img src="assets/logos/sit.png" height="42" alt="Singapore Institute of Technology"></a>
+  <a href="https://www.ntu.edu.sg/"><img src="assets/logos/ntu.png" height="40" alt="Nanyang Technological University"></a>&nbsp;&nbsp;
+  <a href="https://icgi.no/"><img src="assets/logos/icgi.png" height="40" alt="Institute for Cancer Genetics and Informatics"></a>&nbsp;&nbsp;
+  <a href="https://www.singaporetech.edu.sg/"><img src="assets/logos/sit.png" height="40" alt="Singapore Institute of Technology"></a>
 </p>
 
-[Overview](#overview) | [Quick Start](#quick-start) | [Inference](#inference) | [Training](#training) | [Evaluation](#evaluation) | [Applications](#applications) | [Citation](#citation)
+<p align="center">
+  <img src="assets/pipeline.png" width="100%" alt="Orbit-Folding: rotated observation, geometric representative, LFQ tokenizer, bit-field prior, SDF decoder">
+</p>
+
+> **TL;DR** &nbsp; 3D tokenizers usually assume every shape arrives in a shared frame.
+> **Orbit-Folding** drops that assumption: a fixed geometric rule folds an arbitrarily
+> **SO(3)**-rotated observation onto a reproducible representative, a lookup-free (LFQ)
+> tokenizer turns it into a spatial grid of bits, and a masked bit-field prior completes
+> hidden bits that a frozen SDF decoder turns back into shape.
+
+## News
+
+- **Nov 2026** &nbsp; The paper is published in the
+  [BMVC 2026 proceedings](https://bmvc2026.bmva.org/proceedings/papers/paper_00418/):
+  [PDF](https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/00418.pdf) ·
+  [supplementary](https://www.bmva-archive.org.uk/bmvc/2026/assets/supplemental/00418.zip) ·
+  DOI [10.5244/C.40.99](https://doi.org/10.5244/C.40.99).
+- **Oct 2026** &nbsp; Code released under MIT: geometric representatives, LFQ tokenizer,
+  bit-field prior and SDF decoding, with training, benchmark and reproduction tools.
+
+<div align="center">
+
+**[Overview](#overview)** · **[Results](#results)** · **[Installation](#installation)** · **[Quick Start](#quick-start)** · **[Inference](#inference)** · **[Training](#training)** · **[Evaluation](#evaluation)** · **[Reproduce the Paper](#reproduce-the-paper)** · **[Docs](#documentation)** · **[Citation](#citation)**
+
+</div>
 
 ## Overview
 
-**A stable frame before a discrete token space.** Most 3D tokenizers assume
-aligned inputs. Orbit-Folding first selects a reproducible geometric
-representative under arbitrary **SO(3) rotations**, then learns geometry-bearing
-tokens that a prior can complete.
+**A stable frame before a discrete token space.** An unaligned shape is observed
+only up to an arbitrary rotation, so tokenization must first choose a stable,
+decoder-compatible element of that orbit. Orbit-Folding separates this into three steps:
 
-![Orbit-Folding: rotated observation, geometric representative, LFQ tokens, bit-field completion, SDF decoding](assets/pipeline.png)
+| 1 &nbsp; Fold out the pose | 2 &nbsp; Tokenize into bits | 3 &nbsp; Complete, then decode |
+| :-- | :-- | :-- |
+| A fixed geometric rule, PCA plus a deterministic axis lock, selects a representative that is a rotated copy of the input. No pose network; no category labels at inference. | A local tri-plane encoder and lookup-free quantization (LFQ) turn the representative into a spatial grid of bit-structured tokens with broad vocabulary support. | A masked bit-field prior predicts hidden bits. Hard and relaxed LFQ states decode through the same representative-frame SDF decoder, frozen at completion. |
 
-**Geometry fixes the frame; learning makes it reconstructive.** Frame selection
-uses PCA and a deterministic axis lock; the tokenizer, prior and SDF decoder
-are learned. Hard and relaxed LFQ states share the frozen decoder.
-Inference needs no category labels. [Method details](docs/METHOD.md)
+**Geometry fixes the frame; learning makes it reconstructive.** The representative
+rule fixes a gauge rather than discovering semantic pose; the tokenizer, prior and
+SDF decoder are learned. [Method details](docs/METHOD.md)
 
-![Two rotated observations and their geometric representatives](assets/orbit_consistency.gif)
+<p align="center">
+  <img src="assets/orbit_consistency.gif" width="100%" alt="Two rotated observations and their geometric representatives">
+</p>
+<p align="center"><sub>
+  Two independently rotated observations fold to the same frame. Blue/copper halves come
+  from their separately computed representatives, with no fitted alignment; jade is a
+  third reference. Rendered from <a href="data/attribution.md">licensed sample geometry</a>.
+</sub></p>
 
-Two independently rotated observations fold to the same frame. Blue/copper
-halves come from their separately computed representatives; jade is a third
-reference. The animation visualizes representative alignment using
-[licensed sample geometry](data/attribution.md).
+## Results
 
 ### Paper Highlights
 
@@ -57,8 +104,49 @@ reference. The animation visualizes representative alignment using
 
 Effective support is the entropy-equivalent active fraction of the vocabulary.
 Decoded failure uses the unmasked hard-index oracle as its reference.
+All values are from the [published paper](https://doi.org/10.5244/C.40.99).
 
-[Visualize the VQ/LFQ support comparison](#token-support).
+### Token Support
+
+![VQ/LFQ cumulative token mass, nominal usage and effective support](assets/token_support.png)
+
+VQ touches **96.3%** of codes, yet just **33 codes** carry half the token mass;
+LFQ needs **3,218**. The figure shows the paper's full-test token frequencies.
+Replot the paper result or inspect your own cached LFQ tokens:
+
+```bash
+orbit analyze-support --stats data/paper_token_support.json --output outputs/paper_support
+orbit analyze-support --tokens outputs/tokens_demo --split test --output outputs/demo_support
+```
+
+Both export PNG/PDF plots and JSON metrics, using the paper histograms or the
+selected token-cache split, respectively.
+[Definitions and custom comparisons](docs/TOKEN_SUPPORT.md)
+
+### Release Results
+
+Selected improvements over the paper on the original 512-object test split.
+Completion uses a 12-epoch tokenizer and an 80-epoch bit prior with
+[20 additional refinement epochs](docs/TRAINING.md#sparse-context-refinement):
+
+| Masking | Metric | Paper | Release (+20 Epochs) |
+| --- | --- | ---: | ---: |
+| 50% | Bit accuracy | 97.23% | **97.97%** |
+| 50% | Exact-token accuracy | 78.01% | **82.40%** |
+| 75% | Bit accuracy | 96.33% | **97.36%** |
+| 75% | Exact-token accuracy | 73.85% | **79.09%** |
+| 90% | Bit accuracy | 89.58% | **95.98%** |
+| 90% | Exact-token accuracy | 37.88% | **72.86%** |
+
+With the same 12-epoch tokenizer and
+[distance calibration](docs/TRAINING.md#distance-calibration), all **512/512**
+test meshes remain valid. Reconstruction improvements:
+
+| Metric | Paper | Release (Distance Calibration) |
+| --- | ---: | ---: |
+| Raw reconstruction CD x 1e3 | 0.5347 | **0.5230** |
+| Raw SDF sign accuracy | 79.30% | **81.87%** |
+| Quantized SDF sign accuracy | 80.00% | **80.48%** |
 
 ## Installation
 
@@ -179,54 +267,9 @@ Checkpoint field slices and bit maps are in
 
 </details>
 
-[Data preparation and units](docs/DATA.md) |
-[Batch size, resume and diagnostics](docs/TRAINING.md) |
+[Data preparation and units](docs/DATA.md) ·
+[Batch size, resume and diagnostics](docs/TRAINING.md) ·
 [Checkpoint conversion](docs/CHECKPOINTS.md)
-
-[VQ and categorical baselines](docs/BASELINES.md) use the same engine:
-`tokenizer_vq_matched.yaml` selects learned-centroid VQ, and
-`prior_categorical_paper.yaml` trains a masked-index prior on LFQ or VQ caches.
-Small CPU presets and complete comparison commands are included.
-
-### Experiment Recipes
-
-| Experiment | Model / Cohort | Entry Point |
-| --- | --- | --- |
-| Primary token completion | `tokenizer_matched.yaml`, K=4096, matched 4096-train / 512-test IDs | [`tools/reproduce.py`](docs/BENCHMARKS.md#train-to-metrics) trains, caches, fits both priors and measures tokens/meshes. [Release results](#release-results). |
-| Decoded reconstruction fidelity | `tokenizer_matched.yaml`, K=4096, matched 512-object test split | [`orbit benchmark fidelity`](docs/BENCHMARKS.md#decoded-fidelity) for mesh CD/EMD and signed-field fidelity. |
-| Full-shape decoded boundary | `tokenizer_paper.yaml`, K=4096, full ShapeNet cohort | [`orbit benchmark decode` / `geometry`](docs/BENCHMARKS.md#decoded-boundary-metrics), using the full-shape tokenizer/prior pair. |
-| VQ/LFQ support | Matched K=8192 caches, identical input IDs and grids | [`orbit benchmark support`](docs/BENCHMARKS.md#fresh-token-support). [Paper visualization](#token-support). |
-| Rotation/noise stability | ShapeNet / Objaverse / ScanObjectNN point observations | [`orbit benchmark stability`](docs/BENCHMARKS.md#dataset-stress), with dataset adapters and matched rotation/noise evaluation. |
-
-Use `tokenizer_matched.yaml` for primary completion and decoded fidelity, and
-`tokenizer_paper.yaml` for the full-shape decoder. The [benchmark guide](docs/BENCHMARKS.md) provides
-the training and evaluation commands; the [data guide](docs/DATA.md) covers
-dataset access, preprocessing and the four bundled examples.
-
-### Release Results
-
-Selected improvements over the paper on the original 512-object test split.
-Completion uses a 12-epoch tokenizer and an 80-epoch bit prior with
-[20 additional refinement epochs](docs/TRAINING.md#sparse-context-refinement):
-
-| Masking | Metric | Paper | Release (+20 Epochs) |
-| --- | --- | ---: | ---: |
-| 50% | Bit accuracy | 97.23% | **97.97%** |
-| 50% | Exact-token accuracy | 78.01% | **82.40%** |
-| 75% | Bit accuracy | 96.33% | **97.36%** |
-| 75% | Exact-token accuracy | 73.85% | **79.09%** |
-| 90% | Bit accuracy | 89.58% | **95.98%** |
-| 90% | Exact-token accuracy | 37.88% | **72.86%** |
-
-With the same 12-epoch tokenizer and
-[distance calibration](docs/TRAINING.md#distance-calibration), all **512/512**
-test meshes remain valid. Reconstruction improvements:
-
-| Metric | Paper | Release (Distance Calibration) |
-| --- | ---: | ---: |
-| Raw reconstruction CD x 1e3 | 0.5347 | **0.5230** |
-| Raw SDF sign accuracy | 79.30% | **81.87%** |
-| Quantized SDF sign accuracy | 80.00% | **80.48%** |
 
 ## Evaluation
 
@@ -244,31 +287,15 @@ orbit evaluate completion --data data/samples/processed \
   --save-meshes --output outputs/completion
 ```
 
-Stability compares matched PCA-only and locked frames on the same reference.
-Reconstruction reports SDF error, token support and decoded mesh validity.
-Completion measures hidden-bit/token correctness and oracle/hard/relaxed field
-decoding.
-[Metric definitions and outputs](applications/README.md#field-evaluation)
+| Command | Measures |
+| --- | --- |
+| `stability` | Matched PCA-only and locked frames on the same reference. |
+| `reconstruction` | SDF error, token support and decoded mesh validity. |
+| `completion` | Hidden-bit/token correctness and oracle/hard/relaxed field decoding. |
 
+[Metric definitions and outputs](applications/README.md#field-evaluation).
 For fixed-mask token metrics, use `orbit evaluate tokens`;
 see the [benchmark recipes](docs/BENCHMARKS.md#train-to-metrics).
-
-### Token Support
-
-![VQ/LFQ cumulative token mass, nominal usage and effective support](assets/token_support.png)
-
-VQ touches **96.3%** of codes, yet just **33 codes** carry half the token mass;
-LFQ needs **3,218**. The figure shows the paper's full-test token frequencies.
-Replot the paper result or inspect your own cached LFQ tokens:
-
-```bash
-orbit analyze-support --stats data/paper_token_support.json --output outputs/paper_support
-orbit analyze-support --tokens outputs/tokens_demo --split test --output outputs/demo_support
-```
-
-Both export PNG/PDF plots and JSON metrics, using the paper histograms or the
-selected token-cache split, respectively.
-[Definitions and custom comparisons](docs/TOKEN_SUPPORT.md)
 
 ### Rotating Point Clouds
 
@@ -281,12 +308,37 @@ EGL_PLATFORM=surfaceless orbit visualize --data data --sample-id fox \
 ```
 
 Use `--renderer software` when EGL is unavailable.
+
+### Tests
+
 Independent scripts are in [tools/](tools/); tests are in [tests/](tests/):
 
 ```bash
 pytest -q -m "not distributed"
 pytest -q -m distributed  # two CPU processes
 ```
+
+## Reproduce the Paper
+
+| Experiment | Model / Cohort | Entry Point |
+| --- | --- | --- |
+| Primary token completion | `tokenizer_matched.yaml`, K=4096, matched 4096-train / 512-test IDs | [`tools/reproduce.py`](docs/BENCHMARKS.md#train-to-metrics) trains, caches, fits both priors and measures tokens/meshes. [Release results](#release-results). |
+| Decoded reconstruction fidelity | `tokenizer_matched.yaml`, K=4096, matched 512-object test split | [`orbit benchmark fidelity`](docs/BENCHMARKS.md#decoded-fidelity) for mesh CD/EMD and signed-field fidelity. |
+| Full-shape decoded boundary | `tokenizer_paper.yaml`, K=4096, full ShapeNet cohort | [`orbit benchmark decode` / `geometry`](docs/BENCHMARKS.md#decoded-boundary-metrics), using the full-shape tokenizer/prior pair. |
+| VQ/LFQ support | Matched K=8192 caches, identical input IDs and grids | [`orbit benchmark support`](docs/BENCHMARKS.md#fresh-token-support). [Paper visualization](#token-support). |
+| Rotation/noise stability | ShapeNet / Objaverse / ScanObjectNN point observations | [`orbit benchmark stability`](docs/BENCHMARKS.md#dataset-stress), with dataset adapters and matched rotation/noise evaluation. |
+
+Use `tokenizer_matched.yaml` for primary completion and decoded fidelity, and
+`tokenizer_paper.yaml` for the full-shape decoder. The [benchmark guide](docs/BENCHMARKS.md) provides
+the training and evaluation commands; the [data guide](docs/DATA.md) covers
+dataset access, preprocessing and the four bundled examples.
+
+[VQ and categorical baselines](docs/BASELINES.md) use the same engine:
+`tokenizer_vq_matched.yaml` selects learned-centroid VQ, and
+`prior_categorical_paper.yaml` trains a masked-index prior on LFQ or VQ caches.
+Small CPU presets and complete comparison commands are included.
+What has and has not been reproduced is recorded in the
+[reproduction report](docs/REPRODUCTION.md).
 
 ## Applications
 
@@ -297,14 +349,35 @@ pytest -q -m distributed  # two CPU processes
 | [Mesh / point-cloud integration](docs/INFERENCE.md#python-integration) | [inference.py](src/orbit_folding/inference.py) | Encode observations and export reconstructed or completed meshes from Python. |
 | [Reconstruction and completion](applications/README.md#field-evaluation) | [evaluate.py](tools/evaluate.py) | Inspect implicit fields and export decoded meshes. |
 
+## Documentation
+
+| Guide | Contents |
+| --- | --- |
+| [Method](docs/METHOD.md) | Representative rule and exact axis lock, units, architecture, losses, LFQ state interface |
+| [Data](docs/DATA.md) | Mesh and array import, units, existing SDF data, token-cache types |
+| [Training](docs/TRAINING.md) | Configuration, fine-tuning, resume, held-out validation, calibration, sparse-context refinement |
+| [Inference](docs/INFERENCE.md) | Python integration, input protocols, paper mesh export, masked completion |
+| [Benchmarks](docs/BENCHMARKS.md) | Paper-metric protocols: fidelity, decoded boundary, token support, dataset stress |
+| [Baselines](docs/BASELINES.md) | Learned-centroid VQ and categorical-prior controls |
+| [Token support](docs/TOKEN_SUPPORT.md) | Nominal usage versus effective support; your own caches |
+| [Reproduction](docs/REPRODUCTION.md) · [Validation](docs/VALIDATION.md) | Verified results, from-scratch runs, audits and remaining limits |
+| [Checkpoints](docs/CHECKPOINTS.md) · [Pretrained](docs/PRETRAINED.md) | Portable format, compatibility and pretrained-pair status |
+
 ## Citation
+
+If this work is useful for your research, please cite the paper and consider
+starring the repository. GitHub's **Cite this repository** button provides the
+same reference from [CITATION.cff](CITATION.cff).
 
 ```bibtex
 @inproceedings{chen2026geometric,
   title     = {Geometric Orbit Representatives for Unaligned 3D Tokenization},
   author    = {Chen, Xiang and Mei, Jianhan and Binder, Alexander},
   booktitle = {Proceedings of the British Machine Vision Conference (BMVC)},
-  year      = {2026}
+  publisher = {British Machine Vision Association},
+  year      = {2026},
+  doi       = {10.5244/C.40.99},
+  url       = {https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/00418.pdf}
 }
 ```
 
@@ -312,3 +385,11 @@ pytest -q -m distributed  # two CPU processes
 
 Original code: [MIT](LICENSE). Sample data and affiliation logos retain their
 owners' rights; see [third-party notices](THIRD_PARTY_NOTICES.md).
+
+**Acknowledgements.** LFQ and VQ are provided by
+[vector-quantize-pytorch](https://github.com/lucidrains/vector-quantize-pytorch).
+The four example models are derived from the
+[Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets).
+
+**Contact.** Please open a [GitHub issue](https://github.com/Abrahimovicc/orbit_folding/issues)
+or write to Xiang Chen (xiang.chen@uni-leipzig.de).

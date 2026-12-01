@@ -19,6 +19,19 @@ authors = [
   {name = "Jianhan Mei"},
   {name = "Alexander Binder"},
 ]
+keywords = [
+  "3D tokenization", "SO(3)", "rotation", "lookup-free quantization", "LFQ",
+  "signed distance function", "shape completion", "point cloud", "BMVC 2026",
+]
+classifiers = [
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Multimedia :: Graphics :: 3D Modeling",
+]
 dependencies = [
   "torch>=2.4,<3",
   "numpy>=1.24,<2",
@@ -35,6 +48,13 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8,<9", "build>=1,<2"]
 benchmark = ["h5py>=3.10,<4"]
+
+[project.urls]
+Homepage = "https://github.com/Abrahimovicc/orbit_folding"
+Paper = "https://doi.org/10.5244/C.40.99"
+"Paper PDF" = "https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/00418.pdf"
+Documentation = "https://github.com/Abrahimovicc/orbit_folding/tree/main/docs"
+Issues = "https://github.com/Abrahimovicc/orbit_folding/issues"
 
 [project.scripts]
 orbit = "orbit_folding.cli:main"
