@@ -8,12 +8,7 @@
 
 **[BMVC 2026](https://bmvc2026.bmva.org/)** &nbsp;·&nbsp; The 37th British Machine Vision Conference &nbsp;·&nbsp; Lancaster, UK
 
-**Xiang Chen**<sup>1</sup> &nbsp;&nbsp; **Jianhan Mei**<sup>2</sup> &nbsp;&nbsp; **Alexander Binder**<sup>1,3,4</sup>
-
-<sup>1</sup>DSC ScaDS.AI Leipzig, Leipzig University, Germany &nbsp;&nbsp;
-<sup>2</sup>Nanyang Technological University, Singapore<br>
-<sup>3</sup>ICGI, Oslo, Norway &nbsp;&nbsp;
-<sup>4</sup>ICT Cluster, Singapore Institute of Technology, Singapore
+**Xiang Chen** &nbsp;&nbsp; **Jianhan Mei** &nbsp;&nbsp; **Alexander Binder**
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-B5121B?style=for-the-badge&logo=openaccess&logoColor=white)](https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/00418.pdf)
 [![BMVC 2026 Proceedings](https://img.shields.io/badge/BMVC_2026-Proceedings-004A6E?style=for-the-badge&logo=bookstack&logoColor=white)](https://bmvc2026.bmva.org/proceedings/papers/paper_00418/)
